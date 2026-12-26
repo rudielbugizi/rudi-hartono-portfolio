@@ -28,6 +28,21 @@ export default function Home() {
   const [active, setActive] = useState("Beranda");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [fontSize, setFontSize] = useState<"normal" | "large" | "xlarge">("normal");
+  const [opinions, setOpinions] = useState<Array<{ title: string; link: string; date: string; excerpt: string; source: string }>>([]);
+  const [opinionsLoading, setOpinionsLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/opinions")
+      .then((response) => {
+        if (!response.ok) throw new Error("Gagal mengambil artikel");
+        return response.json();
+      })
+      .then((data) => { if (!cancelled) setOpinions(data.items ?? []); })
+      .catch(() => { if (!cancelled) setOpinions([]); })
+      .finally(() => { if (!cancelled) setOpinionsLoading(false); });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("rh-theme");
@@ -157,6 +172,25 @@ export default function Home() {
         <div className="publication-panel bento-card reveal">
           <div className="publication-copy"><div className="section-label"><span>06</span> / PUBLIKASI & PEMIKIRAN</div><p className="card-eyebrow">IDEAS ARE MEANT TO BE SHARED</p><h2>Gagasan perlu<br /><span>dibagikan.</span></h2><p>Ruang untuk mencatat pemikiran, pengalaman, dan perspektif tentang pendidikan, teknologi, kepemimpinan, dan entrepreneurship.</p><div className="publication-actions"><a className="button button-primary" href="https://elbugizi.blogspot.com" target="_blank" rel="noopener noreferrer">Opini di Blogspot <ArrowUpRight size={16} /></a><a className="button button-outline" href="https://opinirudi.wordpress.com" target="_blank" rel="noopener noreferrer">Opini di WordPress <ArrowUpRight size={16} /></a></div></div>
           <div className="publication-quote"><Quote size={32} /><p>Jabatan adalah amanah, kepemimpinan adalah pengabdian, dan kontribusi adalah warisan.</p><span>— RUDI HARTONO</span><div className="quote-watermark">THOUGHT / 001</div></div>
+        </div>
+        <div className="opinion-feed">
+          <div className="opinion-feed-heading"><div><p className="card-eyebrow">LATEST WRITINGS / RSS FEED</p><h3>Tulisan & opini terbaru<span>.</span></h3></div><span className="feed-live"><i /> DIPERBARUI OTOMATIS</span></div>
+          {opinionsLoading ? <p className="feed-message">Memuat tulisan terbaru…</p> : opinions.length > 0 ? (
+            <div className="opinion-grid">
+              {opinions.slice(0, 6).map((item, index) => (
+                <a className={`opinion-card opinion-card-${index + 1}`} href={item.link} target="_blank" rel="noopener noreferrer" key={item.link}>
+                  <span className="opinion-source">{item.source}</span>
+                  <h4>{item.title}</h4>
+                  <p>{item.excerpt}</p>
+                  <span className="opinion-meta">{item.date} <b>↗</b></span>
+                </a>
+              ))}
+            </div>
+          ) : <p className="feed-message">Tulisan belum dapat dimuat. Anda tetap dapat membaca publikasi melalui Blogspot dan WordPress.</p>}
+          <div className="publication-actions feed-links">
+            <a className="button button-outline" href="https://elbugizi.blogspot.com" target="_blank" rel="noopener noreferrer">Semua tulisan Blogspot <ArrowUpRight size={16} /></a>
+            <a className="button button-outline" href="https://opinirudi.wordpress.com" target="_blank" rel="noopener noreferrer">Semua tulisan WordPress <ArrowUpRight size={16} /></a>
+          </div>
         </div>
       </section>
 
