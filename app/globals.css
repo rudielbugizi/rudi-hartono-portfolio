@@ -161,3 +161,79 @@ h1{font-family:var(--display);font-size:clamp(53px,6.5vw,88px);line-height:1.02;
  .footer{padding:23px 0;min-height:0;flex-wrap:wrap}.footer-copy{order:3;width:100%}.back-top{margin-left:auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* FUTURISTIC NEON GLASS BUTTONS */
+
+.button {
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: all .3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button-primary {
+  color: #fff;
+  background: linear-gradient(120deg, #1262d5, #318bff, #56aaff);
+  border: 1px solid rgba(140, 195, 255, .8);
+  box-shadow:
+    0 0 12px rgba(49, 139, 255, .25),
+    0 8px 25px rgba(20, 100, 220, .25),
+    inset 0 1px 0 rgba(255,255,255,.3);
+}
+
+.button-primary:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 22px rgba(49, 139, 255, .55),
+    0 12px 35px rgba(20, 100, 220, .4);
+  background: linear-gradient(120deg, #287df0, #49a1ff);
+}
+
+.button-outline {
+  color: #dceaff;
+  background: rgba(20, 45, 78, .55);
+  border: 1px solid rgba(90, 160, 255, .65);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1);
+}
+
+.button-outline:hover {
+  transform: translateY(-4px);
+  color: #fff;
+  border-color: #8bc5ff;
+  background: rgba(35, 100, 180, .3);
+  box-shadow: 0 0 25px rgba(55, 140, 255, .3);
+}
+
+.nav-cta {
+  border-radius: 7px;
+  background: linear-gradient(120deg, rgba(20,65,120,.8), rgba(30,110,210,.65));
+  border: 1px solid rgba(100, 175, 255, .7);
+  box-shadow: 0 0 15px rgba(50, 130, 255, .18);
+  transition: all .3s ease;
+}
+
+.nav-cta:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(120deg, #1768d2, #398fff);
+  box-shadow: 0 0 25px rgba(50, 140, 255, .45);
+}
+
+.button:active,
+.nav-cta:active {
+  transform: scale(.96);
+}
+
+.button:focus-visible,
+.nav-cta:focus-visible {
+  outline: 2px solid #8bc5ff;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .nav-cta {
+    transition: none;
+  }
+}
