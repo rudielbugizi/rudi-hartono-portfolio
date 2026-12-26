@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import {
   ArrowDown, ArrowUpRight, Menu, X, GraduationCap, Code2, Users,
   Network, MapPin, Linkedin, Instagram, Github, Quote, Layers3,
-  Sparkles, Sun, Moon, Type, BookOpen, BriefcaseBusiness, Compass
+  Sparkles, Sun, Moon, BookOpen, BriefcaseBusiness, Compass
 } from "lucide-react";
 
 const projects = [
@@ -23,13 +23,23 @@ const focus = [
 const principles = ["Integritas", "Kolaborasi", "Inovasi", "Profesionalisme", "Humanistik", "Kebermanfaatan"];
 const nav = [["Beranda", "#beranda"], ["Tentang", "#tentang"], ["Fokus", "#fokus"], ["Karya", "#karya"], ["Publikasi", "#publikasi"], ["Kontak", "#kontak"]];
 
+type FontSize = "normal" | "large" | "xlarge";
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("Beranda");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const [fontSize, setFontSize] = useState<"normal" | "large" | "xlarge">("normal");
+  const [fontSize, setFontSize] = useState<FontSize>("normal");
   const [opinions, setOpinions] = useState<Array<{ title: string; link: string; date: string; excerpt: string; source: string }>>([]);
   const [opinionsLoading, setOpinionsLoading] = useState(true);
+
+  const increaseFont = () => {
+    setFontSize((current) => current === "normal" ? "large" : "xlarge");
+  };
+
+  const decreaseFont = () => {
+    setFontSize((current) => current === "xlarge" ? "large" : "normal");
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -94,15 +104,21 @@ export default function Home() {
         </a>
         <div className="header-tools">
           <div className="accessibility-tools" aria-label="Pengaturan tampilan">
-            <button className="tool-button" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Aktifkan tema terang" : "Aktifkan tema gelap"} title={theme === "dark" ? "Aktifkan tema terang" : "Aktifkan tema gelap"}>
+            <button className="tool-button theme-button" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Aktifkan tema terang" : "Aktifkan tema gelap"} title={theme === "dark" ? "Aktifkan tema terang" : "Aktifkan tema gelap"}>
               {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
               <span className="font-tool-label">{theme === "dark" ? "Terang" : "Gelap"}</span>
             </button>
-            <button className="tool-button" type="button" onClick={() => setFontSize("normal")} aria-pressed={fontSize === "normal"} aria-label="Ukuran huruf normal" title="Ukuran huruf normal"><Type size={14} /><span className="font-tool-label">A</span></button>
-            <button className="tool-button" type="button" onClick={() => setFontSize("large")} aria-pressed={fontSize === "large"} aria-label="Ukuran huruf besar" title="Ukuran huruf besar"><span className="font-tool-label">A+</span></button>
-            <button className="tool-button" type="button" onClick={() => setFontSize("xlarge")} aria-pressed={fontSize === "xlarge"} aria-label="Ukuran huruf ekstra besar" title="Ukuran huruf ekstra besar"><span className="font-tool-label">A++</span></button>
+            <button className="tool-button font-normal" type="button" onClick={() => setFontSize("normal")} aria-pressed={fontSize === "normal"} aria-label="Ukuran huruf normal" title="Kembalikan ukuran huruf ke normal">
+              <span className="font-tool-label">Normal</span>
+            </button>
+            <button className="tool-button font-increase" type="button" onClick={increaseFont} aria-label="Perbesar huruf" title="Perbesar huruf">
+              <span className="font-tool-label">+</span>
+            </button>
+            <button className="tool-button font-decrease" type="button" onClick={decreaseFont} aria-label="Perkecil huruf" title="Perkecil huruf">
+              <span className="font-tool-label">−</span>
+            </button>
           </div>
-          <button className="menu-toggle" aria-label="Buka menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
+          <button className="menu-toggle" aria-label={menuOpen ? "Tutup menu" : "Buka menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
           {nav.map(([label, href]) => <a key={label} className={active === label ? "nav-link active" : "nav-link"} href={href} onClick={() => closeMenu(label)}>{label}</a>)}
