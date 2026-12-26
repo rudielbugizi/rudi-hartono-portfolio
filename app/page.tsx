@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import {
-  ArrowDown, ArrowUpRight, Menu, X, GraduationCap,
-  Code2, Users, Network, MapPin, Linkedin, Instagram,
-  Github, Quote, Layers3, Sparkles, Sun, Moon, Type
+  ArrowDown, ArrowUpRight, Menu, X, GraduationCap, Code2, Users,
+  Network, MapPin, Linkedin, Instagram, Github, Quote, Layers3,
+  Sparkles, Sun, Moon, Type, BookOpen, BriefcaseBusiness, Compass
 } from "lucide-react";
 
 const projects = [
@@ -14,13 +14,14 @@ const projects = [
 ];
 
 const focus = [
-  { icon: GraduationCap, no: "01", title: "Pendidikan", text: "Mendorong lembaga pendidikan yang adaptif, profesional, berkarakter, dan relevan dengan perubahan zaman." },
-  { icon: Code2, no: "02", title: "Teknologi", text: "Memanfaatkan teknologi untuk menyederhanakan proses, memperkuat layanan, dan membuka peluang baru." },
-  { icon: Users, no: "03", title: "Kepemimpinan", text: "Membangun arah bersama melalui tata kelola yang jelas, komunikasi, kolaborasi, dan keteladanan." },
-  { icon: Network, no: "04", title: "Entrepreneurship", text: "Mendorong lahirnya wirausaha, inovasi bisnis, kolaborasi, dan pertumbuhan ekonomi yang berkelanjutan." }
+  { icon: GraduationCap, no: "01", title: "Pendidikan", text: "Mendorong lembaga pendidikan yang adaptif, profesional, berkarakter, dan relevan dengan perubahan zaman.", tone: "cyan" },
+  { icon: Code2, no: "02", title: "Teknologi", text: "Memanfaatkan teknologi untuk menyederhanakan proses, memperkuat layanan, dan membuka peluang baru.", tone: "blue" },
+  { icon: Users, no: "03", title: "Kepemimpinan", text: "Membangun arah bersama melalui tata kelola yang jelas, komunikasi, kolaborasi, dan keteladanan.", tone: "purple" },
+  { icon: Network, no: "04", title: "Entrepreneurship", text: "Mendorong lahirnya wirausaha, inovasi bisnis, kolaborasi, dan pertumbuhan ekonomi yang berkelanjutan.", tone: "amber" }
 ];
 
 const principles = ["Integritas", "Kolaborasi", "Inovasi", "Profesionalisme", "Humanistik", "Kebermanfaatan"];
+const nav = [["Beranda", "#beranda"], ["Tentang", "#tentang"], ["Fokus", "#fokus"], ["Karya", "#karya"], ["Publikasi", "#publikasi"], ["Kontak", "#kontak"]];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -45,45 +46,37 @@ export default function Home() {
     window.localStorage.setItem("rh-font-size", fontSize);
   }, [fontSize]);
 
-  const nav = [
-    ["Beranda", "#beranda"], ["Tentang", "#tentang"], ["Fokus", "#fokus"],
-    ["Karya", "#karya"], ["Publikasi", "#publikasi"], ["Kontak", "#kontak"]
-  ];
+  useEffect(() => {
+    const onScroll = () => {
+      const marker = window.scrollY + window.innerHeight * 0.34;
+      let current = "Beranda";
+      for (const [label, href] of nav) {
+        const section = document.querySelector(href);
+        if (section && (section as HTMLElement).offsetTop <= marker) current = label;
+      }
+      setActive(current);
+      document.documentElement.style.setProperty("--scroll-progress", `${Math.min(window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight), 1)}`);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const closeMenu = (label: string) => { setActive(label); setMenuOpen(false); };
 
   return (
     <main>
-      <style jsx global>{`
-        .brand-logo{display:block;width:56px;height:56px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 0 13px rgba(0,160,255,.35))}
-        .footer .brand-logo{width:48px;height:48px}
-        .portrait-frame{position:relative;z-index:2;width:min(100%,430px);height:490px;display:flex;justify-content:center;align-items:flex-end;isolation:isolate}
-        .portrait-glow{position:absolute;z-index:-1;inset:12% 5% 8%;border-radius:48% 48% 12% 12%;background:radial-gradient(ellipse,rgba(0,130,255,.38),rgba(0,50,120,.15) 58%,transparent 76%);filter:blur(28px)}
-        .hero-portrait{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 22px 35px rgba(0,0,0,.48))}
-        .portrait-caption{position:absolute;z-index:3;bottom:12px;left:10px;right:10px;display:flex;justify-content:space-between;gap:10px;padding:12px;color:#a9d3ff;background:rgba(5,15,30,.82);border:1px solid rgba(70,150,255,.35);backdrop-filter:blur(12px);font-size:9px;letter-spacing:1.4px}
-        .header-tools{display:flex;align-items:center;gap:8px}
-        .accessibility-tools{display:flex;align-items:center;gap:5px}
-        .tool-button{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font-size:11px;cursor:pointer;transition:.2s}
-        .tool-button:hover,.tool-button:focus-visible{border-color:var(--blue);outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 20%,transparent)}
-        .font-tool-label{font-family:var(--mono);font-size:10px}
-        .tool-button[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
-        @media(max-width:900px){.header{gap:12px}.nav{gap:12px}.tool-button{padding:7px}}
-        @media(max-width:760px){.header-tools{gap:6px}.accessibility-tools{gap:4px}.font-tool-label{display:none}.tool-button{min-width:34px;padding:7px}}
-        @media(max-width:680px){
-          .brand-logo{width:46px;height:46px}.footer .brand-logo{width:42px;height:42px}
-          .portrait-frame{width:min(100%,330px);height:350px;margin:0 auto}
-          .portrait-caption{bottom:5px;font-size:8px;padding:9px}
-          .header{flex-wrap:wrap}.header-tools{margin-left:auto}.menu-toggle{order:3}
-          .nav{z-index:5}
-        }
-      `}</style>
-
+      <div className="ambient ambient-one" aria-hidden="true" />
+      <div className="ambient ambient-two" aria-hidden="true" />
+      <div className="grid-backdrop" aria-hidden="true" />
       <div className="noise" aria-hidden="true" />
+      <div className="scroll-progress" aria-hidden="true" />
+
       <header className="header">
         <a className="brand" href="#beranda" onClick={() => closeMenu("Beranda")}>
           <img className="brand-logo" src="/logo-RH.png" alt="Logo Rudi Hartono" />
           <span className="brand-name">RUDI HARTONO<small>PERSONAL PORTFOLIO</small></span>
         </a>
-
         <div className="header-tools">
           <div className="accessibility-tools" aria-label="Pengaturan tampilan">
             <button className="tool-button" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Aktifkan tema terang" : "Aktifkan tema gelap"} title={theme === "dark" ? "Aktifkan tema terang" : "Aktifkan tema gelap"}>
@@ -96,7 +89,6 @@ export default function Home() {
           </div>
           <button className="menu-toggle" aria-label="Buka menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
-
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
           {nav.map(([label, href]) => <a key={label} className={active === label ? "nav-link active" : "nav-link"} href={href} onClick={() => closeMenu(label)}>{label}</a>)}
           <a className="nav-cta" href="#kontak" onClick={() => closeMenu("Kontak")}>Mari Terhubung <ArrowUpRight size={15} /></a>
@@ -105,17 +97,19 @@ export default function Home() {
 
       <section className="hero section-wrap" id="beranda">
         <div className="hero-grid">
-          <div className="hero-copy">
-            <div className="eyebrow"><span className="status-dot" />PORTOFOLIO PERSONAL<span className="eyebrow-line" /></div>
+          <div className="hero-copy reveal">
+            <div className="eyebrow"><span className="status-dot" /> PORTOFOLIO PERSONAL <span className="eyebrow-line" /></div>
             <p className="hero-kicker">Pendidikan <i>·</i> Teknologi <i>·</i> Kepemimpinan <i>·</i> Entrepreneurship</p>
-            <h1>Membangun<br /><span className="gradient-text">gagasan.</span><br />Menggerakkan<br />perubahan<span className="blue-dot">.</span></h1>
+            <h1>Membangun<br /><span className="gradient-text">gagasan.</span><br />Menggerakkan<br /><span className="gradient-text violet-text">perubahan.</span></h1>
             <p className="hero-description">Saya <strong>Rudi Hartono</strong>. Saya percaya masa depan dibangun melalui pendidikan yang kuat, teknologi yang bermakna, kepemimpinan yang bertanggung jawab, dan semangat kolaborasi.</p>
             <div className="hero-actions"><a className="button button-primary" href="#tentang">Jelajahi profil <ArrowUpRight size={17} /></a><a className="text-link" href="#karya">Lihat karya <ArrowDown size={16} /></a></div>
             <div className="hero-meta"><span><MapPin size={14} /> Pontianak, Kalimantan Barat</span><span className="meta-separator" /><span>Indonesia</span></div>
           </div>
-          <div className="hero-visual">
-            <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" /><div className="visual-glow" />
-            <div className="portrait-frame"><div className="portrait-glow" /><img className="hero-portrait" src="/Selamat%20Hari%20Jadi_20261211_051505_0000.png" alt="Potret Rudi Hartono" /><div className="portrait-caption"><span>RH / 2026</span><span>IDEAS INTO IMPACT</span></div></div>
+          <div className="hero-visual parallax-scene">
+            <div className="hero-halo halo-a" /><div className="hero-halo halo-b" />
+            <div className="orbit orbit-a" /><div className="orbit orbit-b" />
+            <div className="hero-visual-label"><span className="live-dot" /> IDEAS INTO IMPACT <span>RH / 2026</span></div>
+            <div className="portrait-frame"><div className="portrait-glow" /><img className="hero-portrait" src="/Selamat%20Hari%20Jadi_20261211_051505_0000.png" alt="Potret Rudi Hartono" /></div>
             <div className="floating-chip chip-top"><Sparkles size={14} /> Ideas & Innovation</div>
             <div className="floating-chip chip-bottom"><span className="chip-dot" /> Building meaningful impact</div>
             <div className="visual-index">01 — 04 <span>AREAS OF FOCUS</span></div>
@@ -124,60 +118,51 @@ export default function Home() {
         <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line" /></div>
       </section>
 
-      <section className="intro-section section-wrap" id="tentang">
-        <div className="section-label"><span>01</span> / TENTANG SAYA</div>
-        <div className="intro-content">
-          <p className="big-statement">Bagi saya, <span>kemajuan bukan hanya tentang bergerak lebih cepat,</span> tetapi tentang bergerak ke arah yang tepat.</p>
-          <div className="intro-detail">
-            <p>Saya menaruh perhatian pada persimpangan antara pendidikan, teknologi, kepemimpinan, dan entrepreneurship. Empat bidang ini memiliki satu benang merah: membangun manusia, organisasi, dan usaha agar mampu bertumbuh serta memberi manfaat.</p>
-            <p>Dalam peran organisasi, pengembangan pendidikan, dan dunia usaha, saya berupaya menerjemahkan gagasan menjadi sistem kerja, kolaborasi, dan inisiatif yang dapat dijalankan.</p>
-            <a className="inline-link" href="#fokus">Kenali bidang perhatian saya <ArrowUpRight size={15} /></a>
-          </div>
-        </div>
-        <div className="identity-strip">
-          <div><span className="strip-label">PERAN ORGANISASI</span><strong>Ketua Yayasan CAKRADIKSA</strong><small>Yayasan Cakrawala Pendidikan Persada</small></div>
-          <div><span className="strip-label">LINGKUP PERHATIAN</span><strong>Pendidikan & transformasi digital</strong><small>Pengembangan kelembagaan dan inovasi</small></div>
-          <div><span className="strip-label">PERAN KEWIRAUSAHAAN</span><strong>Ketua HIPMI Kabupaten Kubu Raya</strong><small>Pengembangan jejaring dan ekosistem usaha</small></div>
-          <div><span className="strip-label">BERBASIS DI</span><strong>Pontianak</strong><small>Kalimantan Barat, Indonesia</small></div>
-        </div>
+      <section className="bento-section section-wrap" id="tentang">
+        <article className="bento-card about-card span-7 reveal">
+          <div className="card-topline"><span><i /> 01 / TENTANG SAYA</span><ArrowUpRight size={17} /></div>
+          <div className="about-card-content"><div><p className="card-eyebrow">A DIRECTION WITH PURPOSE</p><h2>Bagi saya, kemajuan bukan hanya tentang bergerak lebih cepat, tetapi tentang <span>bergerak ke arah yang tepat.</span></h2><p>Saya menaruh perhatian pada persimpangan antara pendidikan, teknologi, kepemimpinan, dan entrepreneurship. Empat bidang ini memiliki satu benang merah: membangun manusia, organisasi, dan usaha agar mampu bertumbuh serta memberi manfaat.</p><a className="inline-link" href="#fokus">Kenali bidang perhatian saya <ArrowUpRight size={15} /></a></div><div className="about-orb"><Compass size={44} strokeWidth={1.1} /><span>VISION<br />& PURPOSE</span></div></div>
+        </article>
+        <article className="bento-card identity-card span-5 reveal">
+          <div className="card-topline"><span><i /> 02 / IDENTITAS</span><span className="card-index">PROFILE / RH</span></div>
+          <div className="identity-main"><div className="identity-emblem">RH<span>.</span></div><h3>Rudi Hartono</h3><p>Pendidikan · Teknologi · Kepemimpinan · Entrepreneurship</p></div>
+          <div className="identity-details"><div><span>PERAN ORGANISASI</span><strong>Ketua Yayasan CAKRADIKSA</strong></div><div><span>PERAN KEWIRAUSAHAAN</span><strong>Ketua HIPMI Kabupaten Kubu Raya</strong></div><div><span>BERBASIS DI</span><strong>Pontianak, Kalimantan Barat</strong></div></div>
+        </article>
+        <article className="bento-card focus-intro span-4 reveal" id="fokus">
+          <div className="card-topline"><span><i /> 03 / BIDANG PERHATIAN</span></div><p className="card-eyebrow">FOUR PILLARS</p><h2>Empat bidang.<br /><span>Satu arah perubahan.</span></h2><p>Ruang untuk belajar, merancang, bekerja bersama, dan menciptakan dampak yang berkelanjutan.</p>
+          <div className="mini-stat"><strong>04</strong><span>AREA OF<br />FOCUS</span></div>
+        </article>
+        {focus.map((item) => <article className={`bento-card focus-card tone-${item.tone} span-2 reveal`} key={item.no}><div className="focus-card-top"><span>{item.no} / 04</span><item.icon size={25} strokeWidth={1.5} /></div><h3>{item.title}</h3><p>{item.text}</p><div className="focus-card-glow" /></article>)}
+        <article className="bento-card values-card span-4 reveal">
+          <div className="card-topline"><span><i /> NILAI YANG DIPEGANG</span><Sparkles size={16} /></div><h3>Prinsip dalam bergerak.</h3><div className="principles">{principles.map((p) => <span className="principle-pill" key={p}>{p}</span>)}</div><div className="values-decoration">INTEGRITY / IMPACT / INNOVATION</div>
+        </article>
       </section>
 
-      <section className="focus-section section-wrap" id="fokus">
-        <div className="section-heading"><div><div className="section-label"><span>02</span> / BIDANG PERHATIAN</div><h2>Empat bidang.<br /><span>Satu arah perubahan.</span></h2></div><p>Ruang untuk belajar, merancang, bekerja bersama, dan menciptakan dampak yang berkelanjutan.</p></div>
-        <div className="focus-grid">{focus.map((item) => <article className="focus-card" key={item.no}><div className="focus-card-top"><span>{item.no} / 04</span><item.icon size={23} strokeWidth={1.5} /></div><h3>{item.title}</h3><p>{item.text}</p><div className="card-arrow"><ArrowUpRight size={17} /></div></article>)}</div>
+      <section className="leadership-section section-wrap" id="pengabdian">
+        <div className="leadership-panel reveal">
+          <div className="leadership-copy"><div className="section-label"><span>04</span> / KEPEMIMPINAN & PENGABDIAN</div><p className="card-eyebrow">LEADERSHIP IS A RESPONSIBILITY</p><h2>Menguatkan institusi.<br /><span>Memberdayakan manusia.</span></h2><p className="leadership-highlight">Kepemimpinan adalah amanah untuk menghadirkan arah, membangun kepercayaan, dan memastikan organisasi terus bertumbuh.</p><p>Sebagai Ketua Yayasan CAKRADIKSA, perhatian saya tertuju pada penguatan tata kelola dan pengembangan satuan pendidikan SMP Koperasi, SMA Koperasi, dan SMK Koperasi Pontianak.</p><p>Fokus pengembangan mencakup profesionalisme, digitalisasi sekolah, penguatan karakter, kewirausahaan, serta penguatan jiwa kewirausahaan dalam ekosistem pendidikan.</p><a className="inline-link" href="#kontak">Buka ruang kolaborasi <ArrowUpRight size={15} /></a></div>
+          <div className="leadership-visual"><div className="leadership-ring ring-one" /><div className="leadership-ring ring-two" /><div className="leadership-symbol"><BriefcaseBusiness size={62} strokeWidth={1} /><span>LEAD<br />WITH<br />PURPOSE</span></div><div className="leadership-caption">BUILDING INSTITUTIONS<br /><strong>EMPOWERING PEOPLE</strong></div></div>
+        </div>
       </section>
-
-      <section className="leadership-section"><div className="section-wrap leadership-inner">
-        <div className="section-label"><span>03</span> / KEPEMIMPINAN & PENGABDIAN</div>
-        <div className="leadership-grid"><div><h2>Menguatkan institusi.<br /><span>Memberdayakan manusia.</span></h2></div><div className="leadership-copy">
-          <p className="leadership-highlight">Kepemimpinan adalah amanah untuk menghadirkan arah, membangun kepercayaan, dan memastikan organisasi terus bertumbuh.</p>
-          <p>Sebagai Ketua Yayasan CAKRADIKSA, perhatian saya tertuju pada penguatan tata kelola dan pengembangan satuan pendidikan SMP Koperasi, SMA Koperasi, dan SMK Koperasi Pontianak.</p>
-          <p>Fokus pengembangan mencakup profesionalisme, digitalisasi sekolah, penguatan karakter, kewirausahaan, serta penguatan jiwa kewirausahaan dalam ekosistem pendidikan.</p>
-          <a className="inline-link" href="#kontak">Buka ruang kolaborasi <ArrowUpRight size={15} /></a>
-        </div></div>
-        <div className="principles"><span className="strip-label">NILAI YANG DIPEGANG</span><div>{principles.map((p) => <span className="principle-pill" key={p}>{p}</span>)}</div></div>
-      </div></section>
 
       <section className="work-section section-wrap" id="karya">
-        <div className="section-heading"><div><div className="section-label"><span>04</span> / PORTOFOLIO KARYA</div><h2>Gagasan menjadi<br /><span>inisiatif nyata.</span></h2></div><p>Beberapa area proyek dan inisiatif yang merepresentasikan minat saya pada pengembangan sistem, layanan, dan organisasi.</p></div>
-        <div className="project-list">{projects.map((project) => <article className="project-row" key={project.number}><span className="project-number">{project.number}</span><div className="project-icon"><project.icon size={25} strokeWidth={1.4} /></div><div className="project-main"><span className="project-type">{project.type}</span><h3>{project.title}</h3><p>{project.description}</p><div className="tag-list">{project.tags.map((t) => <span key={t}>{t}</span>)}</div></div><span className="project-arrow"><ArrowUpRight size={21} /></span></article>)}</div>
+        <div className="section-heading"><div><div className="section-label"><span>05</span> / PORTOFOLIO KARYA</div><h2>Gagasan menjadi<br /><span>inisiatif nyata.</span></h2></div><p>Beberapa area proyek dan inisiatif yang merepresentasikan minat saya pada pengembangan sistem, layanan, dan organisasi.</p></div>
+        <div className="project-bento">
+          {projects.map((project) => <article className="bento-card project-card reveal" key={project.number}><div className="card-topline"><span>{project.number} / {project.type}</span><project.icon size={21} /></div><div className="project-visual"><div className="project-visual-grid" /><project.icon size={48} strokeWidth={1} /></div><h3>{project.title}</h3><p>{project.description}</p><div className="tag-list">{project.tags.map((t) => <span key={t}>{t}</span>)}</div><span className="project-card-arrow"><ArrowUpRight size={18} /></span></article>)}
+        </div>
         <p className="project-note"><span>CATATAN</span> Portofolio ini memuat area inisiatif dan pengembangan. Detail implementasi, status, dan hasil proyek dapat diperbarui sesuai dokumentasi yang tersedia.</p>
       </section>
 
-      <section className="publication-section" id="publikasi"><div className="section-wrap publication-inner">
-        <div className="publication-left"><div className="section-label"><span>05</span> / PUBLIKASI & PEMIKIRAN</div><h2>Gagasan perlu<br /><span>dibagikan.</span></h2><p>Ruang untuk mencatat pemikiran, pengalaman, dan perspektif tentang pendidikan, teknologi, kepemimpinan, dan entrepreneurship.</p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="https://elbugizi.blogspot.com" target="_blank" rel="noopener noreferrer">Opini di Blogspot <ArrowUpRight size={16} /></a>
-            <a className="button button-outline" href="https://opinirudi.wordpress.com" target="_blank" rel="noopener noreferrer">Opini di WordPress <ArrowUpRight size={16} /></a>
-          </div>
+      <section className="publication-section section-wrap" id="publikasi">
+        <div className="publication-panel bento-card reveal">
+          <div className="publication-copy"><div className="section-label"><span>06</span> / PUBLIKASI & PEMIKIRAN</div><p className="card-eyebrow">IDEAS ARE MEANT TO BE SHARED</p><h2>Gagasan perlu<br /><span>dibagikan.</span></h2><p>Ruang untuk mencatat pemikiran, pengalaman, dan perspektif tentang pendidikan, teknologi, kepemimpinan, dan entrepreneurship.</p><div className="publication-actions"><a className="button button-primary" href="https://elbugizi.blogspot.com" target="_blank" rel="noopener noreferrer">Opini di Blogspot <ArrowUpRight size={16} /></a><a className="button button-outline" href="https://opinirudi.wordpress.com" target="_blank" rel="noopener noreferrer">Opini di WordPress <ArrowUpRight size={16} /></a></div></div>
+          <div className="publication-quote"><Quote size={32} /><p>Jabatan adalah amanah, kepemimpinan adalah pengabdian, dan kontribusi adalah warisan.</p><span>— RUDI HARTONO</span><div className="quote-watermark">THOUGHT / 001</div></div>
         </div>
-        <div className="publication-card"><Quote size={30} className="quote-icon" /><p className="quote-text">Jabatan adalah amanah, kepemimpinan adalah pengabdian, dan kontribusi adalah warisan.</p><div className="quote-author"><span className="quote-avatar">RH</span><span><strong>Rudi Hartono</strong><small>Catatan tentang kepemimpinan</small></span></div><div className="quote-index">THOUGHT / 001</div></div>
-      </div></section>
+      </section>
 
       <section className="contact-section section-wrap" id="kontak">
-        <div className="section-label"><span>06</span> / KONTAK & KOLABORASI</div>
-        <div className="contact-grid"><div><h2>Mari ciptakan<br /><span>sesuatu yang berarti.</span></h2><p>Terbuka untuk percakapan, pertukaran gagasan, kolaborasi pendidikan, inovasi teknologi, dan pengembangan organisasi.</p></div>
-          <div className="contact-panel"><span className="strip-label">MULAI PERCAKAPAN</span><a className="contact-email" href="mailto:halo@rudielbugizi.my.id">Kirim pesan <ArrowUpRight size={20} /></a><div className="contact-divider" /><div className="contact-location"><MapPin size={16} /><span>Pontianak, Kalimantan Barat<br /><small>Indonesia</small></span></div><div className="social-links"><a href="#" aria-label="LinkedIn"><Linkedin size={17} /></a><a href="#" aria-label="Instagram"><Instagram size={17} /></a><a href="#" aria-label="GitHub"><Github size={17} /></a></div><p className="contact-hint">Perbarui alamat email dan tautan media sosial sesuai akun resmi Anda.</p></div>
+        <div className="contact-panel bento-card reveal"><div className="contact-copy"><div className="section-label"><span>07</span> / KONTAK & KOLABORASI</div><p className="card-eyebrow">LET'S CREATE SOMETHING MEANINGFUL</p><h2>Mari ciptakan<br /><span>sesuatu yang berarti.</span></h2><p>Terbuka untuk percakapan, pertukaran gagasan, kolaborasi pendidikan, inovasi teknologi, dan pengembangan organisasi.</p><a className="button button-primary" href="mailto:halo@rudielbugizi.my.id">Kirim pesan <ArrowUpRight size={17} /></a></div>
+          <div className="contact-details"><div className="contact-orbit"><MapPin size={30} /></div><span className="strip-label">BERBASIS DI</span><strong>Pontianak, Kalimantan Barat</strong><small>Indonesia</small><div className="social-links"><a href="#" aria-label="LinkedIn"><Linkedin size={17} /></a><a href="#" aria-label="Instagram"><Instagram size={17} /></a><a href="#" aria-label="GitHub"><Github size={17} /></a></div><p className="contact-hint">Perbarui tautan media sosial sesuai akun resmi Anda.</p></div>
         </div>
       </section>
 
