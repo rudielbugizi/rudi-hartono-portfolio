@@ -17,7 +17,7 @@ function decodeEntities(value: string) {
 
 function tagValue(block: string, tag: string) {
   const match = block.match(new RegExp(`<(?:(?:[\\w.-]+):)?${tag}\\b[^>]*>([\\s\\S]*?)<\\/(?:(?:[\\w.-]+):)?${tag}\\s*>`, "i"));
-  return match ? decodeEntities(match[1].replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim()) : "";
+  return match ? decodeEntities(match[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()) : "";
 }
 
 function cleanExcerpt(value: string) {
