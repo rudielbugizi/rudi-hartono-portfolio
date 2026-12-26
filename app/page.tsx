@@ -165,7 +165,12 @@ export default function Home() {
       </section>
 
       <section className="publication-section" id="publikasi"><div className="section-wrap publication-inner">
-        <div className="publication-left"><div className="section-label"><span>05</span> / PUBLIKASI & PEMIKIRAN</div><h2>Gagasan perlu<br /><span>dibagikan.</span></h2><p>Ruang untuk mencatat pemikiran, pengalaman, dan perspektif tentang pendidikan, teknologi, kepemimpinan, dan entrepreneurship.</p><a className="button button-outline" href="https://opini.rudielbugizi.my.id">Kunjungi ruang opini <ArrowUpRight size={16} /></a></div>
+        <div className="publication-left"><div className="section-label"><span>05</span> / PUBLIKASI & PEMIKIRAN</div><h2>Gagasan perlu<br /><span>dibagikan.</span></h2><p>Ruang untuk mencatat pemikiran, pengalaman, dan perspektif tentang pendidikan, teknologi, kepemimpinan, dan entrepreneurship.</p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="https://elbugizi.blogspot.com" target="_blank" rel="noopener noreferrer">Opini di Blogspot <ArrowUpRight size={16} /></a>
+            <a className="button button-outline" href="https://opinirudi.wordpress.com" target="_blank" rel="noopener noreferrer">Opini di WordPress <ArrowUpRight size={16} /></a>
+          </div>
+        </div>
         <div className="publication-card"><Quote size={30} className="quote-icon" /><p className="quote-text">Jabatan adalah amanah, kepemimpinan adalah pengabdian, dan kontribusi adalah warisan.</p><div className="quote-author"><span className="quote-avatar">RH</span><span><strong>Rudi Hartono</strong><small>Catatan tentang kepemimpinan</small></span></div><div className="quote-index">THOUGHT / 001</div></div>
       </div></section>
 
